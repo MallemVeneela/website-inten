@@ -1,0 +1,324 @@
+import '../styles/globals.css'
+import 'bootstrap/dist/css/bootstrap.min.css'
+import 'aos/dist/aos.css'
+import { useEffect } from 'react'
+import AOS from 'aos'
+
+export default function App({ Component, pageProps }) {
+  useEffect(() => {
+    AOS.init({ duration: 800, once: true })
+    // Bootstrap JS requires window — import dynamically
+    import('bootstrap/dist/js/bootstrap.bundle.min.js')
+  }, [])
+
+  return <Component {...pageProps} />
+}
+
+
+/* --- FILE: pages/_document.js ------------------------------------------- */
+
+// pages/_document.js
+import Document, { Html, Head, Main, NextScript } from 'next/document'
+
+class MyDocument extends Document {
+  render() {
+    return (
+      <Html lang="en">
+        <Head>
+          <meta name="theme-color" content="#0b72b9" />
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+          <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+        </Head>
+        <body>
+          <Main />
+          <NextScript />
+        </body>
+      </Html>
+    )
+  }
+}
+
+export default MyDocument
+
+
+/* --- FILE: components/Nav.js -------------------------------------------- */
+
+// components/Nav.js
+import Link from 'next/link'
+
+export default function Nav() {
+  return (
+    <nav className="navbar navbar-expand-lg navbar-dark site-navbar shadow-sm">
+      <div className="container">
+        <Link href="/"><a className="navbar-brand fw-bold">Kingsukh Guest House</a></Link>
+        <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <span className="navbar-toggler-icon" />
+        </button>
+
+        <div className="collapse navbar-collapse" id="mainNav">
+          <ul className="navbar-nav ms-auto">
+            <li className="nav-item"><a className="nav-link" href="#about">About</a></li>
+            <li className="nav-item"><a className="nav-link" href="#rooms">Rooms</a></li>
+            <li className="nav-item"><a className="nav-link" href="#gallery">Gallery</a></li>
+            <li className="nav-item"><a className="nav-link" href="#contact">Contact</a></li>
+            <li className="nav-item ms-2"><a className="btn btn-outline-light" href="https://wa.link/at5ion">Book Now</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  )
+}
+
+
+/* --- FILE: components/Footer.js ----------------------------------------- */
+
+// components/Footer.js
+export default function Footer(){
+  return (
+    <footer className="site-footer py-4 bg-dark text-light">
+      <div className="container d-md-flex justify-content-between align-items-center">
+        <div>
+          <h6 className="mb-1">Kingsukh Guest House</h6>
+          <small>Beside Barshal Water Tank, Manpur, Barhanti, West Bengal 723156</small>
+        </div>
+        <div className="text-md-end mt-3 mt-md-0">
+          <a className="me-3 text-light" href="mailto:kkghosh0099@gmail.com">kkghosh0099@gmail.com</a>
+          <a className="text-light" href="tel:+919007062180">+91 9007062180</a>
+        </div>
+      </div>
+      <div className="text-center mt-3 small text-muted">© {new Date().getFullYear()} Kingsukh Guest House</div>
+    </footer>
+  )
+}
+
+
+/* --- FILE: pages/index.js ----------------------------------------------- */
+
+// pages/index.js
+import Head from 'next/head'
+import Nav from '../components/Nav'
+import Footer from '../components/Footer'
+import { useState } from 'react'
+
+export default function Home() {
+  const [lightbox, setLightbox] = useState({ open: false, src: null, alt: null })
+
+  const gallery = [
+    '/assets/gallery1.jpg','/assets/gallery2.jpg','/assets/gallery3.jpg','/assets/gallery4.jpg','/assets/gallery5.jpg','/assets/gallery6.jpg'
+  ]
+
+  function openLightbox(src, alt){
+    setLightbox({ open: true, src, alt })
+    document.body.style.overflow = 'hidden'
+  }
+  function closeLightbox(){
+    setLightbox({ open: false, src: null })
+    document.body.style.overflow = ''
+  }
+
+  return (
+    <>
+      <Head>
+        <title>Kingsukh Guest House — Baranti, Purulia</title>
+        <meta name="description" content="Kingsukh Guest House near Baranti Dam — comfortable rooms, garden dining and local guidance. Book now via WhatsApp." />
+        <meta name="keywords" content="guest house baranti, hotels purulia, kingsukh guest house" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="/favicon.ico" />
+      </Head>
+
+      <Nav />
+
+      {/* HERO */}
+      <header className="hero-section text-light d-flex align-items-center">
+        <div className="container text-center" data-aos="zoom-in">
+          <h1 className="display-5 fw-bold">A Calm Stay Near Baranti Lake</h1>
+          <p className="lead">Family-friendly guest house with garden dining and guided local tours.</p>
+          <div className="d-flex justify-content-center gap-2 mt-3">
+            <a className="btn btn-warning btn-lg" href="https://wa.link/at5ion" role="button">Book on WhatsApp</a>
+            <a className="btn btn-outline-light btn-lg" href="#rooms">View Rooms</a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        {/* FEATURES */}
+        <section className="py-5">
+          <div className="container">
+            <div className="row align-items-center">
+              <div className="col-md-6" data-aos="fade-right">
+                <img src="/assets/out.jpg" alt="Kingsukh Guest House exterior" className="img-fluid rounded shadow" loading="lazy" />
+              </div>
+              <div className="col-md-6" data-aos="fade-left">
+                <h2>About Kingsukh Guest House</h2>
+                <p className="text-muted">Located beside Barshal Water Tank, our guest house offers cozy rooms, home-style meals, and local sightseeing guidance. Ideal for weekend getaways and family stays.</p>
+                <ul className="list-unstyled">
+                  <li>• Comfortable AC/Non-AC rooms</li>
+                  <li>• Garden dining area & local cuisine</li>
+                  <li>• Easy access to Baranti Dam & nearby hills</li>
+                </ul>
+                <a className="btn btn-primary mt-3" href="#contact">Contact Us</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ROOMS */}
+        <section id="rooms" className="py-5 bg-light">
+          <div className="container">
+            <h3 className="mb-4 text-center">Rooms & Rates</h3>
+            <div className="row g-4">
+              <div className="col-md-4" data-aos="flip-left">
+                <article className="card h-100 shadow-sm">
+                  <img src="/assets/room1.jpg" alt="Cozy Haven" className="card-img-top" loading="lazy" />
+                  <div className="card-body">
+                    <h5 className="card-title">Cozy Haven</h5>
+                    <p className="card-text">Snug double bed, great for couples. Garden view.</p>
+                    <div className="d-flex justify-content-between align-items-center">
+                      <strong>₹1,000/night</strong>
+                      <a className="btn btn-sm btn-outline-primary" href="https://wa.link/at5ion">Book</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div className="col-md-4" data-aos="flip-left" data-aos-delay="100">
+                <article className="card h-100 shadow-sm">
+                  <img src="/assets/room2.jpg" alt="Serenity Suite" className="card-img-top" loading="lazy" />
+                  <div className="card-body">
+                    <h5 className="card-title">Serenity Suite</h5>
+                    <p className="card-text">Spacious suite with private balcony.</p>
+                    <div className="d-flex justify-content-between align-items-center">
+                      <strong>₹1,500/night</strong>
+                      <a className="btn btn-sm btn-outline-primary" href="https://wa.link/at5ion">Book</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div className="col-md-4" data-aos="flip-left" data-aos-delay="200">
+                <article className="card h-100 shadow-sm">
+                  <img src="/assets/room3.jpg" alt="Family Room" className="card-img-top" loading="lazy" />
+                  <div className="card-body">
+                    <h5 className="card-title">Family Room</h5>
+                    <p className="card-text">Room for 4 with extra bedding available.</p>
+                    <div className="d-flex justify-content-between align-items-center">
+                      <strong>₹2,000/night</strong>
+                      <a className="btn btn-sm btn-outline-primary" href="https://wa.link/at5ion">Book</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        {/* GALLERY */}
+        <section id="gallery" className="py-5">
+          <div className="container">
+            <h3 className="mb-4 text-center">Gallery</h3>
+            <div className="row g-3">
+              {gallery.map((src, idx) => (
+                <div key={idx} className="col-6 col-md-4" data-aos="zoom-in" data-aos-delay={idx*60}>
+                  <button className="gallery-thumb btn p-0 border-0" onClick={()=>openLightbox(src, `Gallery image ${idx+1}`)}>
+                    <img src={src} alt={`Gallery ${idx+1}`} className="img-fluid rounded shadow-sm" loading="lazy" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="py-5 bg-light">
+          <div className="container">
+            <h3 className="mb-4 text-center">Contact & Booking</h3>
+            <div className="row">
+              <div className="col-md-6" data-aos="fade-right">
+                <h5>Reach Out</h5>
+                <p className="text-muted">Call or WhatsApp us for quick booking: <a href="tel:+919007062180">+91 9007062180</a></p>
+                <div className="map-thumb mb-3">
+                  <img src="/assets/map-thumb.jpg" alt="Map thumbnail" className="img-fluid rounded shadow" loading="lazy" />
+                </div>
+                <p><strong>Address:</strong> Beside Barshal Water Tank, Manpur, Barhanti, West Bengal 723156</p>
+              </div>
+
+              <div className="col-md-6" data-aos="fade-left">
+                <form id="contactForm" onSubmit={(e)=>{e.preventDefault();
+                  const fd = new FormData(e.target); fetch('https://formspree.io/f/{your-id}', {method:'POST', body: fd}).then(()=>{alert('Thanks — we got it!')}).catch(()=>{alert('Error sending form')})
+                }}>
+                  <div className="mb-3">
+                    <label className="form-label">Name</label>
+                    <input name="name" required className="form-control" />
+                  </div>
+                  <div className="mb-3">
+                    <label className="form-label">Email</label>
+                    <input type="email" name="email" required className="form-control" />
+                  </div>
+                  <div className="mb-3">
+                    <label className="form-label">Message</label>
+                    <textarea name="message" required className="form-control" rows="4"></textarea>
+                  </div>
+                  <button className="btn btn-primary">Send Message</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <Footer />
+
+      {/* LIGHTBOX */}
+      {lightbox.open && (
+        <div className="lightbox" role="dialog" aria-modal="true" onClick={closeLightbox}>
+          <button className="lightbox-close btn-close btn-close-white" aria-label="Close" onClick={closeLightbox}></button>
+          <img src={lightbox.src} alt={lightbox.alt} className="lightbox-img" />
+        </div>
+      )}
+
+      <style jsx>{`
+        .hero-section{ background-image: linear-gradient(90deg, rgba(11,114,185,0.6), rgba(14,36,99,0.6)), url('/assets/out.jpg'); background-size:cover; background-position:center; min-height:60vh; padding:80px 0; }
+        .site-navbar{ background: linear-gradient(90deg,#0b72b9,#0e2463); }
+        .gallery-thumb img{ transition: transform .3s ease; }
+        .gallery-thumb:hover img{ transform: scale(1.04); }
+        .lightbox{ position:fixed; inset:0; background:rgba(0,0,0,0.85); display:flex; align-items:center; justify-content:center; z-index:1050; }
+        .lightbox-img{ max-width:90%; max-height:80vh; border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.6); }
+        .lightbox-close{ position:absolute; top:20px; right:20px; }
+        @media(min-width:768px){ .hero-section{ min-height:70vh } }
+      `}</style>
+
+      <script dangerouslySetInnerHTML={{ __html: `
+        // Accessibility: close lightbox on Escape key
+        document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ const lb = document.querySelector('.lightbox'); if(lb) lb.remove(); document.body.style.overflow=''; } })
+      `}} />
+
+    </>
+  )
+}
+
+
+/* --- FILE: styles/globals.css ------------------------------------------- */
+
+/* styles/globals.css */
+:root{
+  --accent: #f7b500;
+  --brand-dark: #0e2463;
+}
+html,body,#__next{ height:100%; }
+body{ font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; color:#0f1724; }
+.hero-section h1, .hero-section p{ color: #fff; }
+.site-footer a{ color: var(--accent); }
+
+/* small utility fixes for Bootstrap cards */
+.card-img-top{ height:220px; object-fit:cover; }
+
+/* improve focus outlines */
+:focus{ outline: 3px solid rgba(11,114,185,0.25); outline-offset:3px; }
+
+/* responsive image helper */
+img{ max-width:100%; height:auto; }
+
+/* end of globals */
